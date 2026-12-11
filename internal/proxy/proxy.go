@@ -72,7 +72,7 @@ func Proxy(lb *loadBalancer.LoadBalancer) http.HandlerFunc {
 			}
 		}
 
-		originServerRes, _ := http.DefaultClient.Do(outgoingReq)
+		originServerRes, err := http.DefaultClient.Do(outgoingReq)
 		if err != nil {
 			log.Printf("Error forwarding request to origin server %s: %v", serverUrl.String(), err)
 			http.Error(w, "Bad Gateway", http.StatusBadGateway)
