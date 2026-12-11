@@ -69,7 +69,7 @@ func main() {
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			log.Fatalf("Server failed to start: %s\n", err)
 		}
-		log.Printf("server running on PORT %v", srv.Addr)
+		log.Printf("Server running on PORT %v", srv.Addr)
 	}()
 
 	quitNotify := make(chan os.Signal, 1)
